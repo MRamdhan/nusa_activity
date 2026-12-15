@@ -1,4 +1,6 @@
 from fastapi import APIRouter
+from app.api.v1.endpoints import activities
+from app.api.v1.endpoints import activity_publication
 
 from app.api.v1.endpoints import (
     health,
@@ -39,4 +41,16 @@ api_router.include_router(
     organizations.router,
     prefix="/organizations",
     tags=["Organizations"],
+)
+
+api_router.include_router(
+    activities.router,
+    prefix="/activities",
+    tags=["Activities"],
+)
+
+api_router.include_router(
+    activity_publication.router,
+    prefix="/activities",
+    tags=["Activity Publication"],
 )
